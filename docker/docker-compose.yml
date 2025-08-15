@@ -1,0 +1,27 @@
+services:
+  ipmi-sim:
+    build:
+      context: ..
+      dockerfile: docker/sim.Dockerfile
+    image: go-ipmi-proxy-sim:latest
+    container_name: ipmi-sim
+    volumes:
+      - ./state:/var/ipmi_sim
+    restart: always
+
+  go-ipmi-proxy:
+    build:
+      context: ..
+      dockerfile: docker/proxy.Dockerfile
+    image: go-ipmi-proxy:latest
+    container_name: go-ipmi-proxy
+    environment:
+      - TZ=Europe/Moscow
+      - BACKEND_ADDR=ipmi-sim:623
+      - LISTEN_ADDR=:623
+      - APP_LOG_FILE=/var/log/honeypot/go_proxy_ipmi.json
+      - IDLE_TTL=120s
+    ports:
+      - "623:623/udp"
+    volumes:
+      - /var/log/honeypot:/var/log/honeypot
