@@ -10,6 +10,7 @@ docker-compose -f docker/docker-compose.yml up -d
 ```
 
 Check with ipmitool:
+Password here `./docker/ipmi_sim_configs/lan.conf`
 ```bash
 ipmitool -I lanplus -H 127.0.0.1 -U <username> -P <password> chassis status
 ```
